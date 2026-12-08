@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="training_session_rule_portal_own" model="ir.rule">
+        <field name="name">Training sessions: portal users see only their own sessions</field>
+        <field name="model_id" ref="model_training_session"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>

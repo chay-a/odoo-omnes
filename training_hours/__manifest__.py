@@ -1,11 +1,19 @@
 {
    'name': 'Training Hours',
-   'version': '18.0.0.0.1',
-   'depends': ['portal', 'membership', 'nextcloud_settings_entry'],
+   'version': '18.0.0.0.2',
+   'depends': [
+       'portal',
+       'website',
+       'membership',
+       'membership_identification_number',
+       'partner_firstname',
+       'nextcloud_teams',
+   ],
     "application": True,
     "installable": True,
     "data": [
         "security/ir.model.access.csv",
+        "security/training_security.xml",
         "data/training_year_data.xml",
         "data/nextcloud_folder.xml",
         "views/training_technique_views.xml",

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="volunteering_time_action" model="ir.actions.act_window">
-        <field name="name">Volunteering time</field>
+        <field name="name">Volunteering Times</field>
         <field name="res_model">volunteering_time</field>
         <field name="view_mode">list,form</field>
     </record>

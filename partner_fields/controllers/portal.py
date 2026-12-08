@@ -2,8 +2,6 @@ from odoo.addons.website_membership_extension.controllers.portal import Customer
 
 
 class CustomerPortalExtension(CustomerPortalExtension):
-    def _get_mandatory_fields(self):
-        mandatory_fields = super()._get_mandatory_fields()
-        mandatory_fields.append('naturopath_school')
-        mandatory_fields.append('naturopath_qualification')
-        return mandatory_fields
+    def _get_readonly_fields(self):
+        # shown read-only in the form: filled by the association, not by the member
+        return super()._get_readonly_fields() + ['naturopath_school', 'naturopath_qualification']

@@ -1,10 +1,11 @@
-import {Component, useState} from "@odoo/owl";
+import {Component} from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
 export class YearFilter extends Component{
     static template = "volunteering_hours.YearFilter";
     static props = {
         selectedYear: { type: String, optional: false },
+        // list of {id, name}: an object would lose the order of the years
         years: { type: Array, optional: false },
         default: { type: String, optional: true },
     }

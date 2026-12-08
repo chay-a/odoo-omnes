@@ -5,6 +5,7 @@ export class YearFilter extends Component {
     static template = "training_hours.YearFilter";
     static props = {
         selectedYear: { type: String, optional: false },
+        // list of {id, name}: an object would lose the order of the years
         years: { type: Array, optional: false },
         default: { type: String, optional: true },
     }

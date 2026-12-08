@@ -8,11 +8,10 @@
                     <span t-out="record.date_begin"
                           t-options="{'widget': 'datetime', 'date_only': 'true', 'format': 'long', 'tz_name': record.date_tz}"/>
                 </time>
-                <t t-set="date_begin" t-value="record.date_begin.strftime('%Y-%m-%d')"/>
-                <t t-set="date_end" t-value="record.date_end.strftime('%Y-%m-%d')"/>
-                <t t-if="date_begin != date_end">
+                <!-- is_one_day compares the dates in the timezone of the event, not in UTC -->
+                <t t-if="not record.is_one_day">
                     <span class="text-white"> - </span>
-                    <time t-att-datetime="record.date_begin" class="text-white">
+                    <time t-att-datetime="record.date_end" class="text-white">
                         <span t-out="record.date_end"
                               t-options="{'widget': 'datetime', 'date_only': 'true', 'format': 'long', 'tz_name': record.date_tz}"/>
                     </time>

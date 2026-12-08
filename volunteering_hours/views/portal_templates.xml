@@ -83,7 +83,7 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                    <input type="submit" class="btn btn-primary" form="volunteering-create-form" value="Save"/>
+                                    <button type="submit" class="btn btn-primary" form="volunteering-create-form">Save</button>
                                 </div>
                             </div>
                         </div>
@@ -104,7 +104,7 @@
                                 <p t-field="volunteering.hours" t-options="{'widget': 'float_time'}"/>
                             </div>
                             <p t-out="volunteering.place_id.name" class="mb-0"/>
-                            <owl-component name="volunteering_hours.DeleteButton" t-att-props="json.dumps({'deleteURL': '/my/volunteering','volunteeringYear': volunteering.date.year, 'volunteeringId': volunteering.id, 'currentYear':currentYear})"/>
+                            <owl-component name="volunteering_hours.DeleteButton" t-att-props="json.dumps({'volunteeringYear': volunteering.date.year, 'volunteeringId': volunteering.id, 'currentYear':currentYear})"/>
                         </div>
                     </t>
                     <div class="volunteering_pager form-inline justify-content-center mt-3 d-flex">

@@ -1,14 +1,20 @@
 import {Component} from "@odoo/owl";
 import { registry } from "@web/core/registry";
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 
 export class DeleteButton extends Component{
     static template = "volunteering_hours.DeleteButton";
     static props = {
-        deleteURL: { type: String, optional: false },
         volunteeringYear: { type: Number, optional: false },
         volunteeringId: { type: Number, optional: false },
-        currentYear: { type: String, optional: false },
+        currentYear: { type: Number, optional: false },
+    }
+
+    get deleteTitle() {
+        return this.props.volunteeringYear == this.props.currentYear
+            ? _t("Delete")
+            : _t("Cannot delete sessions from past years");
     }
 
     async onDelete(evt) {

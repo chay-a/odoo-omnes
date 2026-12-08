@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="training_year_action" model="ir.actions.act_window">
-        <field name="name">Training Year</field>
+        <field name="name">Training Years</field>
         <field name="res_model">training_year</field>
         <field name="view_mode">list,form</field>
     </record>
@@ -9,7 +9,7 @@
         <field name="name">training_year.list</field>
         <field name="model">training_year</field>
         <field name="arch" type="xml">
-                <list string="Training Year">
+                <list string="Training Years">
                     <field name="sequence" widget="handle"/>
                     <field name="name"/>
                 </list>

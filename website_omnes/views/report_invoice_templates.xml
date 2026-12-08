@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Do not display "PROFORMA" in the title of the invoice report (e.g. invoices printed
+         from the portal before their official PDF is generated). -->
+    <template id="report_invoice_document_no_proforma" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-set='layout_document_title']/span[@t-else]" position="replace"/>
+    </template>
+</odoo>

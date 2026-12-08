@@ -4,10 +4,11 @@ from odoo.exceptions import ValidationError
 
 class VolunteeringAction(models.Model):
     _name = "volunteering_action"
+    _description = "Volunteering Action"
     _parent_name = "parent_id"
     _parent_store = True
 
-    name = fields.Char(required=True, placeholder="Action name")
+    name = fields.Char(required=True)
     complete_name = fields.Char(
         'Complete Name', compute='_compute_complete_name', recursive=True,
         store=True)

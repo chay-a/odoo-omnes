@@ -105,11 +105,14 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                    <input type="submit" class="btn btn-primary" form="training-create-form" value="Save"/>
+                                    <button type="submit" class="btn btn-primary" form="training-create-form">Save</button>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div t-if="error == 'upload'" class="alert alert-danger" role="alert">
+                    The certificate could not be sent. The training was not saved, please try again later.
                 </div>
                 <div class="d-flex justify-content-between flex-wrap mb-3">
                     <p class="fs-3">Total hours: <span class="fw-bold" t-out="total_hours" /></p>

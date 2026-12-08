@@ -2,8 +2,8 @@
 <templates xml:space="preserve">
     <t t-name="training_hours.YearFilter">
         <select class="form-select" name="year" id="year" t-on-change="onYearChange">
-            <option t-foreach="props.years" t-as="year" t-key="year" t-att-value="year" t-att-selected="year === props.selectedYear">
-                <t t-esc="props.years[year]" />
+            <option t-foreach="props.years" t-as="year" t-key="year.id" t-att-value="year.id" t-att-selected="year.id === props.selectedYear">
+                <t t-esc="year.name" />
             </option>
         </select>
     </t>

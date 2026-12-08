@@ -4,6 +4,7 @@ from odoo.api import depends
 
 class VolunteeringTime(models.Model):
     _name = "volunteering_time"
+    _description = "Volunteering Time"
 
     date = fields.Date(string="Date", required=True)
     action_id = fields.Many2one("volunteering_action", string="Action", required=True)
