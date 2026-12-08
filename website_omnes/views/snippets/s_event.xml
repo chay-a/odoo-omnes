@@ -16,13 +16,6 @@
                               t-options="{'widget': 'datetime', 'date_only': 'true', 'format': 'long', 'tz_name': record.date_tz}"/>
                     </time>
                 </t>
-                <t t-else="">
-                    <span t-if="events_event_time_active" class="s_events_event_time text-white">
-                        <span t-out="record.date_begin" t-options="{'widget': 'datetime', 'time_only': 'true', 'format': 'short', 'tz_name': record.date_tz}"/>
-                        - <span t-out="record.date_end" t-options="{'widget': 'datetime', 'time_only': 'true', 'format': 'short', 'tz_name': record.date_tz}"/>
-                        (<span t-out="record.date_tz.replace('_', ' ')"/>)
-                    </span>
-                </t>
             </div>
         </xpath>
     </template>
