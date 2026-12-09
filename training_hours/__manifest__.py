@@ -1,6 +1,6 @@
 {
    'name': 'Training Hours',
-   'version': '18.0.0.0.2',
+   'version': '18.0.0.0.3',
    'depends': [
        'portal',
        'website',

@@ -8,7 +8,10 @@ from odoo import http
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
-SHARE_RESPONSE = "<ocs><meta/><data><file_source>4242</file_source></data></ocs>"
+FILE_ID_RESPONSE = (
+    b'<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">'
+    b"<d:response><d:propstat><d:prop><oc:fileid>4242</oc:fileid></d:prop></d:propstat></d:response></d:multistatus>"
+)
 
 
 class TrainingHoursCommon:
@@ -42,8 +45,10 @@ class TrainingHoursCommon:
             "partner_id": partner.id,
         }
 
-    def _patch_api(self, status_ok=True):
-        response = MagicMock(text=SHARE_RESPONSE)
+    def _patch_api(self, status_ok=True, shares=()):
+        """Same answer to every call: folder found, file id 4242, folder shared with `shares`."""
+        response = MagicMock(status_code=207, content=FILE_ID_RESPONSE)
+        response.json.return_value = {"ocs": {"data": list(shares)}}
         if not status_ok:
             response.raise_for_status.side_effect = requests.exceptions.HTTPError("500")
         mock = MagicMock(return_value=response)
@@ -66,25 +71,86 @@ class TestTrainingHours(TrainingHoursCommon, TransactionCase):
         with self.assertRaises(AccessError):
             self.other_session.with_user(self.member).unlink()
 
-    def test_upload_url_has_no_credentials(self):
-        patcher, mock = self._patch_api()
+    def _upload(self, **patch_kwargs):
+        patcher, mock = self._patch_api(**patch_kwargs)
         file = MagicMock(filename="attestation 1.pdf")
         file.read.return_value = b"%PDF"
         with patcher:
             self.member_session.upload_file(file, self.year.name)
-        put = mock.call_args_list[0]
-        self.assertEqual(put.args[0], "PUT")
+        return mock
+
+    @staticmethod
+    def _calls(mock, method):
+        return [c for c in mock.call_args_list if c.args[0] == method]
+
+    def test_upload_url_has_no_credentials(self):
+        mock = self._upload()
+        put = self._calls(mock, "PUT")[0]
         self.assertEqual(
             put.args[1],
             "https://cloud.example.com/remote.php/dav/files/admin/Formations%20continues/2026/"
             "Dupont-H%C3%A9l%C3%A8ne/attestation%201.pdf",
         )
         self.assertNotIn("s3cret", self.member_session.nextcloud_file_url)
-        # the share API receives the real path, not an URL-encoded one
-        share = mock.call_args_list[1]
-        self.assertEqual(share.kwargs["data"]["path"], "/Formations continues/2026/Dupont-Hélène/attestation 1.pdf")
-        self.assertEqual(share.kwargs["data"]["shareWith"], "th_member")
+
+    def test_upload_shares_the_folder(self):
+        mock = self._upload()
+        shares = [c.kwargs["data"] for c in self._calls(mock, "POST")]
+        # the folder of the partner, not the file, with its real path
+        self.assertEqual(shares, [
+            {"path": "/Formations continues/2026/Dupont-Hélène", "shareType": 0, "shareWith": "th_member", "permissions": 1},
+            {"path": "/Formations continues/2026/Dupont-Hélène", "shareType": 1, "shareWith": "admin", "permissions": 31},
+        ])
+        # the link of the portal opens the file through its id
         self.assertEqual(self.member_session.share_file_source, "4242")
+        self.assertEqual(self.member_session.get_share_url(), "https://cloud.example.com/f/4242")
+
+    def test_folder_already_shared_is_not_shared_again(self):
+        mock = self._upload(shares=[
+            {"share_with": "TH_member", "share_type": 0},
+            {"share_with": "admin", "share_type": 1},
+        ])
+        self.assertFalse(self._calls(mock, "POST"))
+        self.assertTrue(self._calls(mock, "PUT"))
+
+    def test_missing_folders_are_created_before_the_upload(self):
+        patcher, mock = self._patch_api()
+        mock.return_value.status_code = 404  # nothing exists yet
+        file = MagicMock(filename="a.pdf")
+        file.read.return_value = b"%PDF"
+        with patcher:
+            self.member_session.upload_file(file, self.year.name)
+        base = "https://cloud.example.com/remote.php/dav/files/admin/"
+        self.assertEqual([c.args[1] for c in self._calls(mock, "MKCOL")], [
+            base + "Formations%20continues",
+            base + "Formations%20continues/2026",
+            base + "Formations%20continues/2026/Dupont-H%C3%A9l%C3%A8ne",
+        ])
+        methods = [c.args[0] for c in mock.call_args_list]
+        self.assertLess(methods.index("MKCOL"), methods.index("PUT"))
+
+    def test_member_without_nextcloud_account(self):
+        self.member.oauth_uid = False
+        mock = self._upload()
+        # only the admins get the folder, the certificate is still saved
+        self.assertEqual([c.kwargs["data"]["shareWith"] for c in self._calls(mock, "POST")], ["admin"])
+        self.assertTrue(self.member_session.nextcloud_file_url)
+
+    def test_share_error_does_not_cancel_the_upload(self):
+        patcher, mock = self._patch_api()
+        ok = mock.return_value
+        failed = MagicMock()
+        failed.raise_for_status.side_effect = requests.exceptions.HTTPError("403")
+        mock.side_effect = lambda method, url, **kw: failed if method == "POST" else ok
+        file = MagicMock(filename="a.pdf")
+        file.read.return_value = b"%PDF"
+        with patcher:
+            self.member_session.upload_file(file, self.year.name)
+        self.assertTrue(self.member_session.nextcloud_file_url)
+
+    def test_no_link_without_file_id(self):
+        self.member_session.share_file_source = False
+        self.assertFalse(self.member_session.get_share_url())
 
     def test_initial_learning_path(self):
         session = self.env["training_session"].create(self._session_values(self.member.partner_id, "initial_learning"))
