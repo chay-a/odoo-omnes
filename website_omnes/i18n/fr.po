@@ -150,3 +150,33 @@ msgstr "Connexion requise pour les inscriptions sur le site web"
 #: model_terms:ir.ui.view,arch_db:website_event_require_login.modal_attendees_registration_login_required
 msgid "You must be logged in to register for this event."
 msgstr "Vous devez être connecté.e pour vous inscrire à cet événement."
+
+#. module: nextcloud_talk_link
+#: model_terms:ir.ui.view,arch_db:nextcloud_talk_link.portal_my_home_nextcloud_talk
+msgid "Access Nextcloud Talk"
+msgstr "Accéder à la messagerie"
+
+#. module: nextcloud_talk_link
+#: model_terms:ir.ui.view,arch_db:nextcloud_talk_link.portal_my_home_nextcloud_talk
+msgid "Nextcloud Talk"
+msgstr "Messagerie"
+
+#. module: nextcloud_teams
+#: model_terms:ir.ui.view,arch_db:nextcloud_teams.portal_my_home_nextcloud
+msgid "Access Nextcloud"
+msgstr "Accéder au groupes"
+
+#. module: nextcloud_teams
+#: model_terms:ir.ui.view,arch_db:nextcloud_teams.portal_my_home_nextcloud
+msgid "Nextcloud"
+msgstr "Mes groupes"
+
+#. module: nextcloud_teams
+#: model_terms:ir.ui.view,arch_db:nextcloud_teams.portal_my_home_security_nextcloud
+msgid "Change your password on Nextcloud"
+msgstr "Modifier votre mot de passe"
+
+#. module: nextcloud_teams
+#: model:ir.ui.view,name:nextcloud_teams.portal_my_home_security_nextcloud
+msgid "Portal: security on Nextcloud"
+msgstr "Portail : sécurité"
